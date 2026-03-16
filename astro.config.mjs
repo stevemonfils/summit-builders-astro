@@ -17,10 +17,3 @@ export default defineConfig({
     })
   ]
 });
-```
-
-Save it. Then push:
-```
-git add .
-git commit -m "Add Netlify adapter for server rendering"
-git push
