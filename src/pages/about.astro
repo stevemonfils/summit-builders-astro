@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const team = [
+  { name: 'Mike Sullivan', role: 'Founder & President', bio: 'Third-generation carpenter. 30+ years in construction. Oversaw 500+ projects from foundation to finish.', photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80' },
+  { name: 'Sarah Mitchell', role: 'Director of Operations', bio: '15 years in construction management. Keeps every project on schedule and on budget.', photoUrl: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80' },
+  { name: 'Tom Ramirez', role: 'Senior Project Manager', bio: 'Specializes in commercial buildouts and large-scale renovations. 20 years in the trades.', photoUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80' }
+];
+
+const values = [
+  { icon: '🤝', title: 'Integrity', desc: 'Honest pricing, realistic timelines, and straight talk — even when it\'s not what you want to hear.' },
+  { icon: '🎯', title: 'Craftsmanship', desc: 'Every joint, every finish, every detail done right. Your home deserves nothing less.' },
+  { icon: '💬', title: 'Communication', desc: 'Weekly updates, direct access to your PM, and no surprises. Ever.' },
+  { icon: '🏘️', title: 'Community', desc: 'We live where we build. Our reputation grows one neighbor at a time.' }
+];
+---
+
+<BaseLayout title="About" description="Learn about Summit Builders — 25+ years of construction excellence.">
+
+  <section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1590274853856-f22d5ee3d228?w=1600&q=80');">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="tag">Who We Are</span>
+      <h1>About Us</h1>
+      <p>Building with integrity since 2001. One project, one handshake at a time.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-story">
+        <div class="story-text">
+          <span class="tag">Our Story</span>
+          <h2>Built on <em>trust</em></h2>
+          <p>Summit Builders was founded in 2001 by Mike Sullivan, a third-generation carpenter who grew up framing houses alongside his father and grandfather in the western suburbs of Chicago.</p>
+          <p>What started as a two-person crew in a Downers Grove garage has grown into a 30-person firm. But the philosophy hasn't changed: show up on time, communicate clearly, build it right, and stand behind your work.</p>
+          <p>Over 25 years, we've completed more than 500 projects — from kitchen remodels to custom homes to full commercial buildouts. Every one started with a conversation and a handshake.</p>
+        </div>
+        <div class="story-img">
+          <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80" alt="Construction team reviewing plans">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt-bg">
+    <div class="container">
+      <div class="section-intro">
+        <span class="tag">What Drives Us</span>
+        <h2>Our values</h2>
+      </div>
+      <div class="values-grid">
+        {values.map(v => (
+          <div class="value-card">
+            <span class="value-icon">{v.icon}</span>
+            <h3>{v.title}</h3>
+            <p>{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-intro">
+        <span class="tag">The People</span>
+        <h2>Our leadership</h2>
+      </div>
+      <div class="team-grid">
+        {team.map(member => (
+          <div class="team-card">
+            <div class="team-photo" style={`background-image: url('${member.photoUrl}');`}></div>
+            <h3>{member.name}</h3>
+            <span class="team-role">{member.role}</span>
+            <p>{member.bio}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-block"><strong>25+</strong><span>Years in Business</span></div>
+        <div class="stat-block"><strong>500+</strong><span>Projects Completed</span></div>
+        <div class="stat-block"><strong>30</strong><span>Team Members</span></div>
+        <div class="stat-block"><strong>98%</strong><span>Referral Rate</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-section">
+    <div class="container">
+      <h2>Let's build <em>something together</em></h2>
+      <p>Whether it's a kitchen remodel or a custom home, we'd love to hear about your project.</p>
+      <a href="/contact/" class="btn btn-primary btn-lg">Get In Touch</a>
+    </div>
+  </section>
+
+</BaseLayout>

@@ -1,0 +1,95 @@
+---
+const { title, description } = Astro.props;
+
+// In production, these come from Sanity:
+// import { getSiteSettings } from '../lib/sanity.js';
+// const settings = await getSiteSettings();
+
+// For now, using local defaults until Sanity is populated
+const settings = {
+  name: 'Summit Builders',
+  tagline: 'We Build It Right.',
+  description: 'Premier general contractor serving the Greater Chicago Area.',
+  phone: '(630) 555-0142',
+  email: 'info@summitbuilders.com',
+  address: '412 Main Street, Downers Grove, IL 60515'
+};
+
+const navItems = [
+  { label: 'Home', url: '/' },
+  { label: 'Services', url: '/services/' },
+  { label: 'Projects', url: '/projects/' },
+  { label: 'About', url: '/about/' },
+  { label: 'Contact', url: '/contact/' }
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title} | {settings.name}</title>
+  <meta name="description" content={description || settings.description}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/global.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">SB</span>
+        <span class="logo-name">{settings.name}</span>
+      </a>
+      <nav class="main-nav">
+        {navItems.map(item => (
+          <a href={item.url} class:list={['nav-link', { active: currentPath === item.url }]}>{item.label}</a>
+        ))}
+      </nav>
+      <a href={`tel:${settings.phone}`} class="header-cta">
+        <span class="cta-label">Call Us</span>
+        <span class="cta-phone">{settings.phone}</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">SB</span>
+        <span class="logo-name">{settings.name}</span>
+        <p class="footer-tagline">{settings.tagline}</p>
+        <p class="footer-desc">General contractor serving DuPage, Cook, Will, and Kane counties since 2001.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        {navItems.map(item => (
+          <a href={item.url}>{item.label}</a>
+        ))}
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>{settings.phone}</p>
+        <p>{settings.email}</p>
+        <p>{settings.address}</p>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <p>Monday – Friday</p>
+        <p>7:00 AM – 5:00 PM</p>
+        <p class="footer-note">Sat by appointment</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 {settings.name}. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

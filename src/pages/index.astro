@@ -1,17 +1,138 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 
+// Once Sanity is populated, swap these for:
+// import { getServices, getFeaturedProjects, getTestimonials } from '../lib/sanity.js';
+// const services = await getServices();
+// etc.
+
+const services = [
+  { title: 'New Construction', icon: '🏗️', description: 'Ground-up residential and commercial builds managed from foundation to finish.' },
+  { title: 'Renovations', icon: '🔨', description: 'Kitchen remodels, bathroom upgrades, basement finishing, and whole-home transformations.' },
+  { title: 'Additions', icon: '📐', description: 'Room additions, second stories, and bump-outs that blend with existing architecture.' },
+  { title: 'Commercial', icon: '🏢', description: 'Retail, restaurant, and office buildouts delivered on schedule and to code.' },
+  { title: 'Project Management', icon: '📋', description: 'Scheduling, permitting, coordination, and inspections — handled end to end.' },
+  { title: 'Emergency Repairs', icon: '⚡', description: 'Storm damage, structural issues, and urgent repairs with fast response times.' }
+];
+
+const projects = [
+  { title: 'Riverside Modern Farmhouse', category: 'New Construction', location: 'Hinsdale, IL', year: '2025', summary: 'A 3,800 sq ft modern farmhouse with open-concept living and a wraparound porch.', imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80' },
+  { title: 'Downtown DG Restaurant', category: 'Commercial Buildout', location: 'Downers Grove, IL', year: '2025', summary: 'Full 4,200 sq ft restaurant buildout including commercial kitchen and outdoor patio.', imageUrl: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80' },
+  { title: 'Naperville Kitchen & Bath', category: 'Renovation', location: 'Naperville, IL', year: '2024', summary: 'Complete kitchen and master bath renovation with custom cabinetry and heated floors.', imageUrl: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=80' }
+];
+
+const testimonial = {
+  quote: 'Summit Builders transformed our 1970s ranch into a modern family home. They were transparent about costs, stuck to the timeline, and the craftsmanship is incredible.',
+  name: 'Mike & Sarah Brennan',
+  project: 'Whole-Home Renovation, Naperville'
+};
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Home" description="Premier general contractor serving the Greater Chicago Area.">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-image-col">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80" alt="Construction site with workers">
+      <div class="hero-image-accent"></div>
+    </div>
+    <div class="hero-text-col">
+      <span class="tag">General Contractor — Greater Chicago Area</span>
+      <h1>We build spaces <em>worth living in.</em></h1>
+      <p>25+ years of residential and commercial construction. From blueprint to final walkthrough, we manage every detail so you don't have to.</p>
+      <div class="hero-actions">
+        <a href="/contact/" class="btn btn-primary">Get a Free Estimate</a>
+        <a href="/projects/" class="btn btn-text">View our work →</a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-item">
+          <strong>25+</strong>
+          <span>Years</span>
+        </div>
+        <div class="proof-divider"></div>
+        <div class="proof-item">
+          <strong>500+</strong>
+          <span>Projects</span>
+        </div>
+        <div class="proof-divider"></div>
+        <div class="proof-item">
+          <strong>100%</strong>
+          <span>Licensed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services-section">
+    <div class="container">
+      <div class="section-intro">
+        <span class="tag">What We Do</span>
+        <h2>Built around <em>your needs</em></h2>
+        <p>Every project is different. Our services flex to match your vision, timeline, and budget.</p>
+      </div>
+      <div class="services-grid">
+        {services.map(service => (
+          <div class="service-card">
+            <span class="service-icon">{service.icon}</span>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section projects-section">
+    <div class="container">
+      <div class="section-intro">
+        <span class="tag">Our Work</span>
+        <h2>Recent projects</h2>
+      </div>
+      <div class="projects-grid">
+        {projects.map(project => (
+          <article class="project-card">
+            <div class="project-img" style={`background-image: url('${project.imageUrl}');`}>
+              <span class="project-badge">{project.category}</span>
+            </div>
+            <div class="project-body">
+              <h3>{project.title}</h3>
+              <p>{project.summary}</p>
+              <span class="project-meta">{project.location} · {project.year}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="section-cta">
+        <a href="/projects/" class="btn btn-primary">View All Projects</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="section testimonial-section">
+    <div class="container">
+      <div class="testimonial-block">
+        <span class="tag">Client Feedback</span>
+        <blockquote>
+          <p>"{testimonial.quote}"</p>
+          <footer>
+            <strong>{testimonial.name}</strong>
+            <span>{testimonial.project}</span>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section">
+    <div class="container">
+      <h2>Ready to start <em>your project?</em></h2>
+      <p>Free estimates. Transparent pricing. No pressure.</p>
+      <a href="/contact/" class="btn btn-primary btn-lg">Request a Free Estimate</a>
+    </div>
+  </section>
+
+</BaseLayout>

@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const areas = ['Downers Grove', 'Naperville', 'Hinsdale', 'Clarendon Hills', 'Westmont', 'Lisle', 'Wheaton', 'Glen Ellyn', 'Lombard', 'Oak Brook', 'Western Springs', 'La Grange'];
+---
+
+<BaseLayout title="Contact" description="Get in touch with Summit Builders for a free estimate.">
+
+  <section class="page-hero page-hero-compact" style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1600&q=80');">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="tag">Let's Talk</span>
+      <h1>Contact Us</h1>
+      <p>Ready to start your project? We'd love to hear about it.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="contact-form-col">
+          <h2>Request a <em>free estimate</em></h2>
+          <p class="form-lead">Tell us about your project and we'll get back to you within one business day.</p>
+
+          <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="contact-form">
+            <p class="sr-only"><label>Don't fill this out: <input name="bot-field" /></label></p>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="name">Your Name *</label>
+                <input type="text" id="name" name="name" required>
+              </div>
+              <div class="form-field">
+                <label for="phone">Phone *</label>
+                <input type="tel" id="phone" name="phone" required>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="project-type">Project Type</label>
+                <select id="project-type" name="project-type">
+                  <option value="">Select one...</option>
+                  <option value="new-construction">New Construction</option>
+                  <option value="renovation">Renovation</option>
+                  <option value="addition">Addition</option>
+                  <option value="commercial">Commercial Buildout</option>
+                  <option value="emergency">Emergency Repair</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="budget">Estimated Budget</label>
+                <select id="budget" name="budget">
+                  <option value="">Select range...</option>
+                  <option value="under-25k">Under $25,000</option>
+                  <option value="25k-50k">$25,000 – $50,000</option>
+                  <option value="50k-100k">$50,000 – $100,000</option>
+                  <option value="100k-250k">$100,000 – $250,000</option>
+                  <option value="250k-plus">$250,000+</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="message">Tell Us About Your Project *</label>
+              <textarea id="message" name="message" rows="5" required placeholder="Describe your project, timeline, and any details that help us understand your vision."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">Send My Request</button>
+          </form>
+        </div>
+
+        <aside class="contact-sidebar">
+          <div class="sidebar-card">
+            <h3>Contact Info</h3>
+            <div class="contact-line">
+              <span>📞</span>
+              <div><strong>Phone</strong><a href="tel:(630) 555-0142">(630) 555-0142</a></div>
+            </div>
+            <div class="contact-line">
+              <span>📧</span>
+              <div><strong>Email</strong><a href="mailto:info@summitbuilders.com">info@summitbuilders.com</a></div>
+            </div>
+            <div class="contact-line">
+              <span>📍</span>
+              <div><strong>Office</strong><p>412 Main Street<br>Downers Grove, IL 60515</p></div>
+            </div>
+            <div class="contact-line">
+              <span>🕐</span>
+              <div><strong>Hours</strong><p>Mon–Fri: 7am–5pm<br>Sat: By appointment</p></div>
+            </div>
+          </div>
+          <div class="sidebar-card">
+            <h3>Service Area</h3>
+            <div class="area-tags">
+              {areas.map(area => (
+                <span class="area-tag">{area}</span>
+              ))}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

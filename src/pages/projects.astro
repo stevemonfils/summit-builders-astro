@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = [
+  { title: 'Riverside Modern Farmhouse', category: 'New Construction', location: 'Hinsdale, IL', year: '2025', summary: 'A 3,800 sq ft modern farmhouse featuring open-concept living, a chef\'s kitchen with custom cabinetry, and a wraparound porch overlooking the Des Plaines River.', imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80' },
+  { title: 'Downtown DG Restaurant', category: 'Commercial Buildout', location: 'Downers Grove, IL', year: '2025', summary: 'Full commercial buildout for a 4,200 sq ft restaurant space including commercial kitchen, bar area, outdoor patio, and ADA-compliant facilities.', imageUrl: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80' },
+  { title: 'Naperville Kitchen & Bath', category: 'Renovation', location: 'Naperville, IL', year: '2024', summary: 'Complete kitchen and master bathroom renovation in a 1990s colonial, featuring custom cabinetry, quartz countertops, and a spa-inspired master bath.', imageUrl: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=80' },
+  { title: 'Clarendon Hills Second Story', category: 'Addition', location: 'Clarendon Hills, IL', year: '2024', summary: 'Full second-story addition to a 1960s ranch, adding 1,400 sq ft including master suite, two bedrooms, and a shared bath.', imageUrl: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80' },
+  { title: 'Westmont Office Buildout', category: 'Commercial Buildout', location: 'Westmont, IL', year: '2024', summary: 'Modern open-plan office conversion from warehouse space. 6,000 sq ft with conference rooms, break room, and server closet.', imageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80' },
+  { title: 'Glen Ellyn Basement Finish', category: 'Renovation', location: 'Glen Ellyn, IL', year: '2023', summary: 'Full basement finishing including home theater, wet bar, guest bedroom with egress window, and full bathroom.', imageUrl: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80' }
+];
+---
+
+<BaseLayout title="Projects" description="Browse our portfolio of residential and commercial construction projects.">
+
+  <section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1600&q=80');">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="tag">Our Work</span>
+      <h1>Projects</h1>
+      <p>25 years of craftsmanship across the Greater Chicago Area.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="projects-grid-full">
+        {projects.map(project => (
+          <article class="project-card">
+            <div class="project-img" style={`background-image: url('${project.imageUrl}');`}>
+              <span class="project-badge">{project.category}</span>
+            </div>
+            <div class="project-body">
+              <h3>{project.title}</h3>
+              <p>{project.summary}</p>
+              <span class="project-meta">{project.location} · {project.year}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-section">
+    <div class="container">
+      <h2>Have a project <em>in mind?</em></h2>
+      <p>We'd love to hear about it. Reach out for a free consultation.</p>
+      <a href="/contact/" class="btn btn-primary btn-lg">Get a Free Estimate</a>
+    </div>
+  </section>
+
+</BaseLayout>

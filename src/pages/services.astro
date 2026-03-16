@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const services = [
+  { title: 'New Construction', icon: '🏗️', description: 'Ground-up residential and commercial builds. From foundation to finish, we manage every phase with precision and care.', image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80', features: ['Custom home builds from your plans or ours', 'Full permitting and code compliance', 'Foundation, framing, mechanical, and finish work', 'Energy-efficient and smart home options'] },
+  { title: 'Renovations', icon: '🔨', description: 'Kitchen remodels, bathroom upgrades, basement finishing, and whole-home renovations that transform your space.', image: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&q=80', features: ['Kitchen and bathroom remodels', 'Basement finishing and conversions', 'Whole-home modernization', 'Historic home restoration'] },
+  { title: 'Additions', icon: '📐', description: 'Room additions, second stories, and bump-outs that seamlessly blend with your home\'s existing architecture.', image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80', features: ['Room additions and bump-outs', 'Second story additions', 'Garage conversions', 'Sunrooms and enclosed porches'] },
+  { title: 'Commercial Buildouts', icon: '🏢', description: 'Retail spaces, restaurants, offices, and tenant improvements built to code and delivered on schedule.', image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80', features: ['Restaurant and retail buildouts', 'Office space construction', 'Tenant improvements', 'ADA compliance and accessibility'] },
+  { title: 'Project Management', icon: '📋', description: 'Full-service construction management including scheduling, permitting, subcontractor coordination, and inspections.', image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80', features: ['Schedule and budget management', 'Subcontractor coordination', 'Permitting and inspections', 'Weekly progress reporting'] },
+  { title: 'Emergency Repairs', icon: '⚡', description: 'Storm damage, structural issues, and urgent repairs handled quickly with quality workmanship.', image: 'https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=800&q=80', features: ['Storm and water damage repair', 'Structural stabilization', 'Insurance claim assistance', '24-hour emergency response'] }
+];
+
+const steps = [
+  { num: '01', title: 'Consultation', desc: 'We meet at your site, discuss your vision, review plans, and identify challenges.' },
+  { num: '02', title: 'Proposal', desc: 'You receive a detailed proposal with line-item costs, timeline, and clear scope.' },
+  { num: '03', title: 'Construction', desc: 'Our team manages every sub, inspection, and delivery. Weekly updates included.' },
+  { num: '04', title: 'Walkthrough', desc: 'We walk every inch together. Nothing is done until you\'re satisfied.' }
+];
+---
+
+<BaseLayout title="Services" description="Full-service general contracting for residential and commercial projects.">
+
+  <section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80');">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="tag">What We Do</span>
+      <h1>Our Services</h1>
+      <p>From blueprint to final walkthrough, we manage every phase of your construction project.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {services.map((service, i) => (
+        <div class:list={['service-row', { reverse: i % 2 !== 0 }]}>
+          <div class="service-row-img" style={`background-image: url('${service.image}');`}></div>
+          <div class="service-row-content">
+            <span class="service-icon-lg">{service.icon}</span>
+            <h2>{service.title}</h2>
+            <p>{service.description}</p>
+            <ul class="feature-list">
+              {service.features.map(f => (
+                <li>{f}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section process-section">
+    <div class="container">
+      <div class="section-intro">
+        <span class="tag">How We Work</span>
+        <h2>Our process</h2>
+      </div>
+      <div class="process-grid">
+        {steps.map(step => (
+          <div class="process-card">
+            <span class="process-num">{step.num}</span>
+            <h3>{step.title}</h3>
+            <p>{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-section">
+    <div class="container">
+      <h2>Ready to start <em>your project?</em></h2>
+      <p>Free estimates. Transparent pricing. No pressure.</p>
+      <a href="/contact/" class="btn btn-primary btn-lg">Request a Free Estimate</a>
+    </div>
+  </section>
+
+</BaseLayout>
